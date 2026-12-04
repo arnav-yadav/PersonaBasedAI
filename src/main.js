@@ -125,7 +125,7 @@ async function handleSend(text) {
     const historyToSend = conversationHistory.slice(0, -1);
 
     const reply = await sendMessage(
-      persona.systemPrompt,
+      activePersonaId,
       historyToSend,
       message
     );
@@ -143,8 +143,8 @@ async function handleSend(text) {
     console.error("API error:", err);
 
     let userMsg = "Something went wrong. Please try again.";
-    if (err.message?.includes("API key")) {
-      userMsg = "API key missing or invalid. Check your .env file.";
+    if (err.message?.includes("GEMINI_API_KEY")) {
+      userMsg = "The server is missing its API key. Set GEMINI_API_KEY (see README).";
     } else if (err.message?.includes("quota") || err.message?.includes("429")) {
       userMsg = "Rate limit reached. Please wait a moment before sending again.";
     } else if (err.message?.includes("network") || err.name === "TypeError") {
